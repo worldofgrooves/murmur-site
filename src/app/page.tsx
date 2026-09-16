@@ -1,21 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-
-// Single source of truth for the current release. Bump this one value on
-// each new version; the download buttons AND the bug-report links all
-// derive from it.
-const LATEST_VERSION = "1.4.022";
-const DMG_URL = `https://updates.madebyplume.com/murmur/Murmur-${LATEST_VERSION}.dmg`;
-
-// Bug-report mailto, pre-filled with the version the reporter is running.
-// Derived rather than hardcoded: the literal it replaced sat at 1.3.006
-// for ten releases, so every report arrived stamped with a version nobody
-// was running.
-const BUG_REPORT_URL =
-  `mailto:denver@madebyplume.com?subject=${encodeURIComponent("Murmur Bug Report")}` +
-  `&body=${encodeURIComponent(
-    `Version: ${LATEST_VERSION}\n\nWhat happened:\n\nSteps to reproduce:`
-  )}`;
+import { BUG_REPORT_URL, DMG_URL } from "./release";
+import { RELEASES, formatReleaseDate } from "./changelog/releases";
 
 export default function Home() {
   return (
@@ -180,7 +166,7 @@ export default function Home() {
           />
           <Feature
             title="LLM cleanup"
-            description="Optional LLM pass cleans up self-corrections and adds obvious punctuation. Choose local Ollama for privacy or OpenAI GPT-4o-mini for accuracy. Silent fallback if unavailable."
+            description="Optional LLM pass cleans up self-corrections and adds obvious punctuation. Choose local Ollama for privacy or Groq for speed. Silent fallback if unavailable."
           />
           <Feature
             title="Launch at login"
@@ -189,6 +175,18 @@ export default function Home() {
           <Feature
             title="Speech stats"
             description="Track your filler word usage over time. See trends, catch habits, speak more deliberately."
+          />
+          <Feature
+            title="Snippets"
+            description='Say "my email" on its own and Murmur types your address. Store phone numbers, links, even whole signatures.'
+          />
+          <Feature
+            title="Never lose a dictation"
+            description="If a dictation fails to transcribe, the recording stays on your Mac. Press Retry in Recent and the words land on your clipboard."
+          />
+          <Feature
+            title="Works in remote desktops"
+            description="Dictate into Screen Sharing, Microsoft Remote Desktop, Jump, VNC and more. Where pasting can't reach, Murmur types."
           />
         </div>
       </section>
@@ -225,8 +223,9 @@ export default function Home() {
         </h2>
         <p className="text-lg text-[#888] max-w-xl mx-auto leading-relaxed">
           With Local Whisper, the model runs entirely on your Mac -- audio is
-          recorded, transcribed, and discarded in a fraction of a second, and
-          never leaves the device. Groq is an optional cloud transcriber for
+          recorded, transcribed, and discarded, and never leaves the device.
+          If a dictation fails, its recording stays on your Mac for up to a
+          week so you can retry it. Groq is an optional cloud transcriber for
           when you want more speed. When iCloud sync is enabled, only your
           dictionary word pairs travel through iCloud -- audio never does.
         </p>
@@ -246,11 +245,46 @@ export default function Home() {
           <div className="text-left sm:text-right">
             <h3 className="text-lg font-semibold text-white mb-2">Optional</h3>
             <ul className="text-[#888] text-sm space-y-1">
-              <li>Ollama or OpenAI GPT-4o-mini for LLM text cleanup</li>
+              <li>Ollama or Groq for LLM text cleanup</li>
               <li>iCloud for dictionary sync</li>
             </ul>
           </div>
         </div>
+      </section>
+
+      {/* ── Latest releases ── */}
+      <section className="w-full max-w-3xl mx-auto px-6 py-16">
+        <div className="flex items-baseline justify-between mb-6">
+          <h2 className="text-xs font-medium uppercase tracking-widest text-[#555]">
+            Latest releases
+          </h2>
+          <Link
+            href="/changelog"
+            className="text-sm text-[#888] hover:text-white transition-colors"
+          >
+            View all →
+          </Link>
+        </div>
+        <ul className="border-t border-white/[0.06]">
+          {RELEASES.slice(0, 3).map((release) => (
+            <li key={release.anchor} className="border-b border-white/[0.06]">
+              <Link
+                href={`/changelog#${release.anchor}`}
+                className="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4"
+              >
+                <time
+                  dateTime={release.date}
+                  className="text-sm text-[#555] tabular-nums sm:w-28 shrink-0"
+                >
+                  {formatReleaseDate(release.date)}
+                </time>
+                <span className="text-[#ccc] group-hover:text-white transition-colors">
+                  {release.title}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ── Bottom CTA ── */}
@@ -296,6 +330,10 @@ export default function Home() {
           >
             Made by Plume
           </a>
+          <span className="mx-2">·</span>
+          <Link href="/changelog" className="hover:text-[#555] transition-colors">
+            Changelog
+          </Link>
           <span className="mx-2">·</span>
           <Link href="/terms" className="hover:text-[#555] transition-colors">
             Terms of Use

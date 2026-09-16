@@ -1,0 +1,213 @@
+// Public release history, newest first.
+//
+// One entry per public release. Closely spaced versions that shipped as
+// one story are grouped into a single entry with a version range. Dates are
+// the day the download button began serving that version; the version line
+// is monotonic from the site's launch (1.2.4) onward, so entries are ordered
+// by date. Earlier pre-launch builds are intentionally not listed.
+//
+// Add an entry here whenever LATEST_VERSION in page.tsx is bumped.
+
+export type Release = {
+  /** Displayed version, or a range for grouped releases. */
+  version: string;
+  /** Anchor id on /changelog, e.g. "v1-4-022". */
+  anchor: string;
+  /** ISO date the release went public. */
+  date: string;
+  title: string;
+  summary: string;
+  changes: string[];
+};
+
+export const RELEASES: Release[] = [
+  {
+    version: "1.4.022",
+    anchor: "v1-4-022",
+    date: "2026-09-16",
+    title: "Paste what you copied, not what you said",
+    summary: "Your clipboard is back the instant you press ⌘V, and the ghost sign-off is gone.",
+    changes: [
+      "Press ⌘V right after a dictation and you get what you copied. Murmur used to hand your clipboard back on a two-second timer, so a quick paste gave you the dictation instead.",
+      "The stray “Thank you.” at the end of dictations is gone. Murmur removes it only when the recording ended in a pause, so a “Thank you.” you actually said stays put.",
+    ],
+  },
+  {
+    version: "1.4.020",
+    anchor: "v1-4-020",
+    date: "2026-09-09",
+    title: "Corrections that stick the first time",
+    summary: "Auto-learn now learns from a single fix, and your clipboard survives syncing.",
+    changes: [
+      "Auto-learn remembers a correction the first time you make it. It used to need the same fix three times, so a handful of corrected names taught it nothing. Undo Last Auto-Learn is in the Dictionary tab.",
+      "Your clipboard comes back reliably after a dictation, even when Universal Clipboard or a screen-sharing app touches it in the meantime.",
+      "Murmur now reports failure diagnostics — error types and timings, never your words — so problems get fixed without you having to report them.",
+    ],
+  },
+  {
+    version: "1.4.017",
+    anchor: "v1-4-017",
+    date: "2026-07-31",
+    title: "Screen Sharing dictation, restored",
+    summary: "Dictating into a remote Mac works reliably again.",
+    changes: [
+      "Dictation into Apple Screen Sharing is reliable again after a regression in the previous release.",
+    ],
+  },
+  {
+    version: "1.4.011 – 1.4.013",
+    anchor: "v1-4-013",
+    date: "2026-07-30",
+    title: "Push-to-talk that can’t get stuck",
+    summary: "Murmur recovers when an app swallows your key release, and you can reset a stuck dictation.",
+    changes: [
+      "A dropped key release no longer leaves a recording running and blocking every dictation after it. Recovery now covers key-combo hotkeys and the Fn tap that ends a hands-free session.",
+      "New: Reset Dictation. Right-click the menubar icon while a dictation is in flight to return Murmur to idle.",
+      "Murmur’s own typing can no longer cut short a recording you’ve just started.",
+    ],
+  },
+  {
+    version: "1.4.010",
+    anchor: "v1-4-010",
+    date: "2026-07-20",
+    title: "Never lose a sentence",
+    summary: "Push-to-talk survives busy apps, and Murmur always tells you when nothing was typed.",
+    changes: [
+      "Push-to-talk finishes cleanly even when a busy app, like a screen-sharing client, swallows the Fn key release.",
+      "Murmur never drops a dictation silently: if nothing is typed, it tells you why. Short clips with real speech now transcribe instead of being discarded as too short.",
+    ],
+  },
+  {
+    version: "1.4.007 – 1.4.008",
+    anchor: "v1-4-008",
+    date: "2026-07-11",
+    title: "Dictate into remote desktops",
+    summary: "Murmur types straight into screen-sharing and remote-desktop windows.",
+    changes: [
+      "New: dictation works in Screen Sharing, Microsoft Remote Desktop, Jump Desktop, VNC Viewer, TeamViewer, AnyDesk, RustDesk, Parsec and VM consoles — places pasting can’t reach. Murmur types the text instead.",
+      "Characters arrive correctly in remote apps that forward keys by position rather than by character.",
+    ],
+  },
+  {
+    version: "1.4.006",
+    anchor: "v1-4-006",
+    date: "2026-07-10",
+    title: "Steadier under the hood",
+    summary: "Clipboard, sync and cleanup fixes you’ll mostly never notice.",
+    changes: [
+      "Your clipboard is restored after a dictation without overwriting anything you copied in the meantime, including during back-to-back dictations.",
+      "Dictionary edits and deletions sync correctly across your Macs, even if one was offline.",
+      "Starting the local cleanup model no longer delays the dictation being pasted.",
+      "The phantom-word filter no longer removes real short dictations.",
+      "The Fast Whisper model now works on Intel Macs.",
+    ],
+  },
+  {
+    version: "1.4.005",
+    anchor: "v1-4-005",
+    date: "2026-07-02",
+    title: "Voice commands that do what you say",
+    summary: "Spoken line breaks, “press enter” and command-like sentences all behave.",
+    changes: [
+      "“New line” and “new paragraph” insert real line breaks.",
+      "“Press enter” works even when the transcript ends in punctuation.",
+      "Sentences that merely sound like a correction — “switch the deployment to staging” — are typed instead of dropped.",
+      "Email addresses, domains and filenames keep their capitalization.",
+      "The Fast / Accurate model setting now actually changes the model.",
+      "Murmur no longer writes your dictated text to its log file.",
+    ],
+  },
+  {
+    version: "1.4.004",
+    anchor: "v1-4-004",
+    date: "2026-06-24",
+    title: "Groq cleanup, cleaner lists",
+    summary: "Groq can tidy your text, and numbered lists format correctly.",
+    changes: [
+      "Groq can now run the optional cleanup pass, not just transcription.",
+      "Dictated numbered lists land on separate lines; ordinary sentences that contain numbers aren’t reflowed.",
+      "The cleanup pass no longer shortens long dictations.",
+    ],
+  },
+  {
+    version: "1.4.002",
+    anchor: "v1-4-002",
+    date: "2026-06-22",
+    title: "Fewer phantom words",
+    summary: "One-word ghosts from silent recordings are filtered out.",
+    changes: [
+      "Silent recordings no longer produce a stray “Yes.”, “Yeah.” or “You.”",
+    ],
+  },
+  {
+    version: "1.4.0 – 1.4.001",
+    anchor: "v1-4-001",
+    date: "2026-06-21",
+    title: "Native on Intel Macs",
+    summary: "One download now runs natively on Apple Silicon and Intel, with nothing else to install.",
+    changes: [
+      "Murmur is now a universal app: it runs natively on Intel Macs as well as Apple Silicon.",
+      "The transcription engine ships inside the app, so Homebrew is no longer required.",
+    ],
+  },
+  {
+    version: "1.3.003 – 1.3.006",
+    anchor: "v1-3-006",
+    date: "2026-06-17",
+    title: "Safer end-of-dictation cleanup",
+    summary: "Stray sign-offs are removed without ever cutting off your last words.",
+    changes: [
+      "A recording that’s nothing but a stray “Thank you.” or “Okay.” is removed, while real speech that ends with those words is never touched.",
+      "Long pauses at the end of a recording are trimmed with conservative settings, so your last words are never cut off.",
+      "Dictated numbered lists are placed on separate lines, and only genuine lists are reformatted.",
+    ],
+  },
+  {
+    version: "1.3.0",
+    anchor: "v1-3-0",
+    date: "2026-06-13",
+    title: "A guided first run",
+    summary: "A short setup tour, better vocabulary matching and Groq as the cloud engine.",
+    changes: [
+      "New first-run setup walks you through choosing a transcription engine, adding a Groq key and turning on cleanup.",
+      "Groq replaces OpenAI as the cloud transcription engine.",
+      "Custom vocabulary catches split and hyphenated mishearings.",
+      "Fixed a possible crash when reading the cursor position in some apps.",
+    ],
+  },
+  {
+    version: "1.2.5 – 1.2.506",
+    anchor: "v1-2-506",
+    date: "2026-06-05",
+    title: "Groq and custom vocabulary",
+    summary: "A faster cloud engine, and words Murmur should always get right.",
+    changes: [
+      "Groq is available as a transcription engine.",
+      "Custom vocabulary: teach Murmur words it should always recognize.",
+      "“Check for Updates” now opens an update that was already found in the background.",
+    ],
+  },
+  {
+    version: "1.2.4 – 1.2.43",
+    anchor: "v1-2-43",
+    date: "2026-06-04",
+    title: "Public launch",
+    summary: "Murmur’s first public releases.",
+    changes: [
+      "Press Escape to cancel a recording.",
+      "Tap Fn on its own to finish a hands-free recording.",
+      "Hover the recording pill for hints; tap × to cancel or ✓ to finish.",
+      "Cancelling shows a three-second Undo.",
+    ],
+  },
+];
+
+/** "2026-09-16" → "Sep 16, 2026", rendered identically on every server. */
+export function formatReleaseDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
