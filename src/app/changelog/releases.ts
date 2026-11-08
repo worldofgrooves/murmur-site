@@ -22,6 +22,22 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.024",
+    anchor: "v1-4-024",
+    date: "2026-11-07",
+    title: "See your words as you speak",
+    summary: "Live preview, quiet-speech fix, failed-dictation retry, snippets, and cleaner transcriptions.",
+    changes: [
+      "New: a live preview above the pill shows what Murmur is hearing while you dictate. Runs entirely on your Mac; the final text still comes from Murmur\u2019s full transcription. Turn it off in Settings \u203a General.",
+      "Quiet dictation works. Speaking softly \u2014 late at night, say \u2014 no longer gets mistaken for silence and dropped.",
+      "Never lose a dictation. If a dictation fails to transcribe, Murmur keeps the recording on your Mac for up to a week. Open Recent and press Retry \u2014 the words are copied to your clipboard.",
+      "New: Snippets. Say a trigger phrase like \u201cmy email\u201d on its own and Murmur types what you stored \u2014 addresses, phone numbers, whole signatures. Find them in the new Snippets tab.",
+      "Optional: press Enter to finish a hands-free dictation and paste it. Turn it on in Settings \u203a Hotkeys.",
+      "Fewer stray words at the end of a dictation. A \u201cThank you.\u201d or \u201cOkay.\u201d that you didn\u2019t say is now removed; one you did say is kept.",
+      "Long recordings get more time to transcribe instead of timing out.",
+    ],
+  },
+  {
     version: "1.4.022",
     anchor: "v1-4-022",
     date: "2026-09-16",
