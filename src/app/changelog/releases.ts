@@ -22,6 +22,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.025",
+    anchor: "v1-4-025",
+    date: "2026-11-13",
+    title: "Whisper to dictate",
+    summary: "Very soft speech is picked up, and misheard whispered words are fixed from context.",
+    changes: [
+      "Whisper to dictate: Murmur measures each recording against its own background, so very soft speech is picked up instead of mistaken for silence, and the end of a whispered dictation is no longer trimmed off.",
+      "A quiet recording that comes back without words is kept in Recent, so you can Retry it instead of losing it.",
+      "Misheard whispers get fixed from context: a word Whisper mishears (\u201crelease coats\u201d for \u201crelease notes\u201d) is swapped for the similar-sounding word the sentence needs. Only clear sound-alike swaps are made, never negations, numbers, or added words, and normal-voice dictation is untouched. Uses your Groq key; turn it off in Settings.",
+    ],
+  },
+  {
     version: "1.4.024",
     anchor: "v1-4-024",
     date: "2026-11-07",
