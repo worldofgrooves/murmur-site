@@ -1,7 +1,7 @@
 // Single source of truth for the current release. Bump LATEST_VERSION on
 // each new version — the download buttons and every bug-report link derive
 // from it — and add the release to changelog/releases.ts.
-export const LATEST_VERSION = "1.4.025";
+export const LATEST_VERSION = "1.4.027";
 
 export const DMG_URL = `https://updates.madebyplume.com/murmur/Murmur-${LATEST_VERSION}.dmg`;
 

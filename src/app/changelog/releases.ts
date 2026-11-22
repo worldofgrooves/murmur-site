@@ -22,6 +22,18 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.027",
+    anchor: "v1-4-027",
+    date: "2026-11-21",
+    title: "No more freeze before a paste",
+    summary: "A slow clipboard can no longer lock Murmur up, and dictionary sync settles down.",
+    changes: [
+      "Fixed a freeze after dictating. If the app you last copied from was slow to hand over its clipboard contents, Murmur could lock up for several seconds before pasting, and typing anywhere on your Mac stalled with it. Murmur now waits half a second at most. If the clipboard still isn’t ready, it types your words in instead of pasting, and leaves your clipboard exactly as it was.",
+      "Dictionary sync is quieter. A dictionary entry that iCloud and this Mac disagreed about was being re-sent every five minutes, indefinitely. Sync now settles and stays idle until something actually changes.",
+      "Better diagnostics: hang and crash reports now identify where in Murmur the problem happened, so fixes can be targeted. Reports still never include what you dictate.",
+    ],
+  },
+  {
     version: "1.4.025",
     anchor: "v1-4-025",
     date: "2026-11-13",
