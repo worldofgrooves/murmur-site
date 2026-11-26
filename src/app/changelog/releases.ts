@@ -22,6 +22,17 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.028",
+    anchor: "v1-4-028",
+    date: "2026-11-26",
+    title: "Updates install themselves",
+    summary: "New versions install while you’re away from your Mac, and failed updates get reported.",
+    changes: [
+      "Updates now install themselves. When a new version of Murmur is ready, it installs the next time you step away from your Mac for ten minutes, and Murmur reopens on the new version within seconds. It never interrupts a dictation, and it doesn’t install while you’re using your Mac. You can still update right away from the “Relaunch to update” button, and turning off automatic updates in Settings turns this off too.",
+      "If an update ever fails to download or install, Murmur now reports it, so a Mac that has quietly stopped updating gets noticed and fixed. Reports still never include what you dictate.",
+    ],
+  },
+  {
     version: "1.4.027",
     anchor: "v1-4-027",
     date: "2026-11-21",
