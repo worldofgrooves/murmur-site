@@ -22,6 +22,21 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.031",
+    anchor: "v1-4-031",
+    date: "2026-12-08",
+    title: "Clean text, and Screens 5 works",
+    summary: "Filler sounds are removed again, and dictating into Screens 5 types your words instead of a stray “v”.",
+    changes: [
+      "Filler sounds are gone again. “Um”, “uh”, “er”, “hmm” and their kin are removed from every dictation, and the commas and capitals around them are fixed up. Real words like “like”, “so” and “you know” are left exactly as you said them, and so are “uh-huh” and “mm-hmm”.",
+      "A dictation that was nothing but filler sounds types nothing. If it might have been mumbled speech, the recording is kept in Recent so you can retry it.",
+      "Dictating into Screens 5 works: Murmur types your words into the remote machine instead of leaving a stray “v”. AnyDesk, RustDesk and UTM are recognized correctly too.",
+      "Saying just “press enter” no longer shows a false “Paste failed” message.",
+      "Murmur no longer reports a failed update when your Mac was simply offline during an update check. Reports still never include what you dictate.",
+      "Murmur’s log no longer records the words you replace with “change X to Y”; it keeps only their length.",
+    ],
+  },
+  {
     version: "1.4.028",
     anchor: "v1-4-028",
     date: "2026-11-26",
