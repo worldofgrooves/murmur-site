@@ -22,6 +22,21 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.033",
+    anchor: "v1-4-033",
+    date: "2026-12-17",
+    title: "Keeps more of what you meant",
+    summary: "Filler removal no longer trims real words, Murmur's log stops recording your words, and a few rare problems are fixed.",
+    changes: [
+      "Filler removal keeps \"err\" when it's a verb, \"uh uh\" when it means no, and email addresses that start with \"um\" or \"ah\".",
+      "A plain \"mm-hmm\" reply is typed instead of thrown away.",
+      "Murmur's log records only the lengths of dictionary words and corrections, never the words.",
+      "A long run of \"um\"s from a stuck microphone is cleaned up instantly.",
+      "Fixed a rare crash when a sentence started with \"ß\".",
+      "Problem reports are sent in the background, so the hotkey never stalls while one goes out.",
+    ],
+  },
+  {
     version: "1.4.031",
     anchor: "v1-4-031",
     date: "2026-12-08",
