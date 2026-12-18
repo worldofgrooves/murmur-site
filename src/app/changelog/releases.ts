@@ -22,6 +22,17 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.034",
+    anchor: "v1-4-034",
+    date: "2026-12-18",
+    title: "No more stray line breaks, smarter names",
+    summary: "Murmur stops learning paragraph breaks as corrections, and names you teach it now catch their sound-alike misspellings.",
+    changes: [
+      "Fixed stray line breaks and odd words appearing mid-dictation: a paragraph break added while editing is no longer learned as a correction, and ones already learned are removed.",
+      "Names in your dictionary now catch misspellings that sound the same, without a separate entry for each. Real words and names that merely sound similar are left alone.",
+    ],
+  },
+  {
     version: "1.4.033",
     anchor: "v1-4-033",
     date: "2026-12-17",
